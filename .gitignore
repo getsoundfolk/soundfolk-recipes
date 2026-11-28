@@ -1,2 +1,4 @@
 site/
 headers.txt
+CLAUDE.local.md
+.claude/settings.local.json

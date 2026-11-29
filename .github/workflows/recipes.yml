@@ -20,7 +20,7 @@ jobs:
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/recipe-check
       - name: Repository rules
         run: python3 scripts/lint.py
@@ -36,7 +36,7 @@ jobs:
           if ! diff -q recipe.schema.json site/v1/recipe.schema.json > /dev/null; then
             echo "::warning file=recipe.schema.json::behind the engine; run: recipe-check schema > recipe.schema.json"
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: recipes
           path: site/
@@ -48,6 +48,7 @@ jobs:
     permissions:
       pages: write
       id-token: write
+      actions: write # deletes an earlier attempt's Pages artifact
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}v1/recipes.json
@@ -55,22 +56,35 @@ jobs:
       group: pages
       cancel-in-progress: false
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: recipes
           path: site
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      # A re-run keeps the artifacts of earlier attempts, and deploy-pages refuses a run with two
+      # "github-pages" artifacts: drop the old one so the job can be re-run.
+      - name: Drop an earlier attempt's Pages artifact
+        shell: bash # adds pipefail: a failed listing stops the job
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" \
+            --jq '.artifacts[].id' |
+            while read -r id; do
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"
+              echo "Deleted artifact $id from an earlier attempt"
+            done
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   live:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/recipe-check
       - name: Read every station's page now
         run: |

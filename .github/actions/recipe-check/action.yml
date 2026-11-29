@@ -16,7 +16,7 @@ runs:
         echo "rev=$rev" >> "$GITHUB_OUTPUT"
     - name: Restore recipe-check
       id: cache
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: ~/.recipe-check
         key: recipe-check-${{ runner.os }}-${{ steps.rev.outputs.rev }}

@@ -6,7 +6,9 @@
 # `now` and `next` hold firstLine (title), secondLine (artist) and startTime (Unix). Shows and
 # the "Le direct" placeholder use the same fields, with the station's tagline as secondLine:
 # `ignore` drops them ("<tagline> - <show>").
-schema = 1
+# The next entry is often a show hours away, not the next track: `end` (schema 2) says when the
+# track ends.
+schema = 2
 name = "FIP"
 match = { streams = ["icecast.radiofrance.fr/fip-*", "stream.radiofrance.fr/fip/*", "direct.fipradio.fr/live/fip-*"] }
 fetch = { url = "https://api.radiofrance.fr/livemeta/live/7/webrf_webradio_player" }
@@ -18,12 +20,12 @@ item = "now"
 title = "firstLine"
 artist = "secondLine"
 start = "startTime"
+end = "endTime"
 next = "next"
 
 [[test]]
 page = "../fixtures/fip.json"
-at = "2026-11-05T21:50:12Z"
-artist = "Azymuth"
-title = "Amazon adventure"
-started_at = "2026-11-05T21:40:51Z"
-next_title = "Spoo pee doo"
+at = "2027-01-01T15:43:05Z"
+artist = "Rozi Plain"
+title = "Help"
+started_at = "2027-01-01T15:40:50Z"

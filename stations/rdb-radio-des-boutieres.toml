@@ -1,0 +1,35 @@
+#:schema ../recipe.schema.json
+# RDB - Radio des Boutières (rdbfm.com).
+# The stream announces its titles itself (ICY metadata): no page to read. It also announces the news,
+# the horoscope and the shows, which are not tracks: the station's own end with "RDB", the numbered
+# ones (its own and other stations') have "#12" after the name of the show.
+# Its tracks are written "Title - Artist".
+schema = 3
+name = "RDB - Radio des Boutières"
+match = { stations = ["96446569-0948-4852-9e3e-bde5271debf3"], streams = ["vps.cbad.fr/rdb.mp3"] }
+ignore = [
+  ' - RDB$',
+  '^RDB RADIO DES BOUTIERES$',
+  ' - #\d+ ',
+  '^LAVP n°\d+ - ',
+  '^Sans Rancune - \d{4}-\d{2} - ',
+]
+
+[[test]]
+ignored = [
+  "Flash infos - RDB",
+  "horoscope 202701(01) - RDB",
+  "RDB RADIO DES BOUTIERES",
+  "Art & Sounds - #12 The Wild Side - RDB",
+  "Pop Culture - #14 Pop Noël - Thierry Vervoitte (RDB)",
+  "RAC - #927 The Wooden Wolf - Radio Méga",
+  "LAVP n°349 - Le 18e du mois - Jocelyn Peyret (MNE)",
+  "Sans Rancune - 2026-12 - Radio d'Ici",
+]
+kept = [
+  "Californication - Red Hot Chili Peppers",
+  "Jingle Bells - Jo Stafford",
+  "Radio - Lilly Wood & The Prick",
+  "Creep - Radiohead",
+  "O Cantar De Traballo - Manana - Radio Tutti (St Etienne)",
+]

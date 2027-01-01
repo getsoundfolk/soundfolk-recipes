@@ -86,6 +86,7 @@ check them):
 | `extract.type` | `html` (CSS selectors), `json` (dotted paths) or `text` (one regex with named groups). |
 | `item` | Where the track on air is. |
 | `artist`, `title` | Inside `item`. Or `text` when the page writes `Artist - Title` in one piece. |
+| `separator` | Optional, `html` and `json` only: what stands between artist and title in `text` when it isn't a dash, such as `" • "`. Needs `schema = 2`, which Soundfolk 0.3.2 and older skip: keep `schema = 1` otherwise. |
 | `start`, `duration` | Optional, but they let the app read the page about once per track instead of every 30 s. Unix time, ISO 8601, or the station's local `HH:MM:SS`; seconds, `MM:SS` or ISO 8601. |
 | `next` | Optional: the upcoming tracks, read with the same fields. |
 | `cover`, `show` | Optional: cover art URL, name of the show on air. |

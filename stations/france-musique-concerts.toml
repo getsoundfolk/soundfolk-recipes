@@ -1,0 +1,28 @@
+#:schema ../recipe.schema.json
+# France Musique Concerts Radio France (Radio France). Tracks around the clock.
+# The streams carry no titles. Radio France's livemeta API (public, undocumented) has them; of
+# its variants, `webrf_webradio_player` is the only one giving title and artist apart for every
+# entry, long works included (composer only, no performers).
+# `now` and `next` hold firstLine (title), secondLine (artist) and startTime (Unix). Shows and
+# the "Le direct" placeholder use the same fields, with the station's tagline as secondLine:
+# `ignore` drops them ("<tagline> - <show>").
+schema = 1
+name = "France Musique Concerts Radio France"
+match = { streams = ["icecast.radiofrance.fr/francemusiqueconcertsradiofrance-*", "stream.radiofrance.fr/francemusiqueconcertsradiofrance/*", "direct.francemusique.fr/live/francemusiqueconcertsradiofrance-*"] }
+fetch = { url = "https://api.radiofrance.fr/livemeta/live/403/webrf_webradio_player" }
+ignore = ["^Le direct$", "^Les grandes pages du répertoire des concertos et de la musique symphonique choisies dans les concerts des formations de Radio France\\. - "]
+
+[extract]
+type = "json"
+item = "now"
+title = "firstLine"
+artist = "secondLine"
+start = "startTime"
+next = "next"
+
+[[test]]
+page = "../fixtures/france-musique-concerts.json"
+at = "2026-11-05T21:50:33Z"
+artist = "PETER ILLICH TCHAIKOVSKY"
+title = "Trio en la min op 50 : Variazioni 12 e coda"
+started_at = "2026-11-05T21:49:47Z"

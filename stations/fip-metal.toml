@@ -1,0 +1,29 @@
+#:schema ../recipe.schema.json
+# FIP Metal (Radio France). Tracks around the clock.
+# The streams carry no titles. Radio France's livemeta API (public, undocumented) has them; of
+# its variants, `webrf_webradio_player` is the only one giving title and artist apart for every
+# entry, long works included (composer only, no performers).
+# `now` and `next` hold firstLine (title), secondLine (artist) and startTime (Unix). Shows and
+# the "Le direct" placeholder use the same fields, with the station's tagline as secondLine:
+# `ignore` drops them ("<tagline> - <show>").
+schema = 1
+name = "FIP Metal"
+match = { streams = ["icecast.radiofrance.fr/fipmetal-*", "stream.radiofrance.fr/fipmetal/*", "direct.fipradio.fr/live/fipmetal-*"] }
+fetch = { url = "https://api.radiofrance.fr/livemeta/live/77/webrf_webradio_player" }
+ignore = ["^Le direct$", "^Le mix Metal éclectique de Black Sabbath à Deafheaven, de Gojira à Rammstein\\.\\.\\. - "]
+
+[extract]
+type = "json"
+item = "now"
+title = "firstLine"
+artist = "secondLine"
+start = "startTime"
+next = "next"
+
+[[test]]
+page = "../fixtures/fip-metal.json"
+at = "2026-11-05T21:50:23Z"
+artist = "Accept"
+title = "Stand tight"
+started_at = "2026-11-05T21:46:54Z"
+next_title = "Shame on the night"

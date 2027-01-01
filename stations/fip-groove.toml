@@ -1,0 +1,29 @@
+#:schema ../recipe.schema.json
+# FIP Groove (Radio France). Tracks around the clock.
+# The streams carry no titles. Radio France's livemeta API (public, undocumented) has them; of
+# its variants, `webrf_webradio_player` is the only one giving title and artist apart for every
+# entry, long works included (composer only, no performers).
+# `now` and `next` hold firstLine (title), secondLine (artist) and startTime (Unix). Shows and
+# the "Le direct" placeholder use the same fields, with the station's tagline as secondLine:
+# `ignore` drops them ("<tagline> - <show>").
+schema = 1
+name = "FIP Groove"
+match = { streams = ["icecast.radiofrance.fr/fipgroove-*", "stream.radiofrance.fr/fipgroove/*", "direct.fipradio.fr/live/fipgroove-*"] }
+fetch = { url = "https://api.radiofrance.fr/livemeta/live/66/webrf_webradio_player" }
+ignore = ["^Le direct$", "^Gardez le rythme avec notre sélection dance ou Motown, funk, trip-hop, R'n'B et disco - "]
+
+[extract]
+type = "json"
+item = "now"
+title = "firstLine"
+artist = "secondLine"
+start = "startTime"
+next = "next"
+
+[[test]]
+page = "../fixtures/fip-groove.json"
+at = "2026-11-05T21:50:16Z"
+artist = "House Of Pain"
+title = "Guess who's back"
+started_at = "2026-11-05T21:49:14Z"
+next_title = "Seadoo"

@@ -27,6 +27,13 @@
                 "null"
               ]
             },
+            "end": {
+              "description": "End time, in the same formats as `start`, for a page that gives no duration. Needs `start`\nand `schema = 2`.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "item": {
               "description": "The element holding the track on air; the whole document when absent.",
               "type": [
@@ -36,6 +43,13 @@
             },
             "next": {
               "description": "The upcoming track(s), read with the same fields. Several matches = several tracks,\nin order.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "separator": {
+              "description": "What stands between artist and title in `text`, spaces included (`\" • \"`), when it is not\na dash. A `text` without it is not a track (a show, a slogan). Needs `schema = 2`.",
               "type": [
                 "string",
                 "null"
@@ -102,6 +116,13 @@
                 "null"
               ]
             },
+            "end": {
+              "description": "End time, in the same formats as `start`, for a page that gives no duration. Needs `start`\nand `schema = 2`.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "item": {
               "description": "The element holding the track on air; the whole document when absent.",
               "type": [
@@ -111,6 +132,13 @@
             },
             "next": {
               "description": "The upcoming track(s), read with the same fields. Several matches = several tracks,\nin order.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "separator": {
+              "description": "What stands between artist and title in `text`, spaces included (`\" • \"`), when it is not\na dash. A `text` without it is not a track (a show, a slogan). Needs `schema = 2`.",
               "type": [
                 "string",
                 "null"
@@ -286,7 +314,7 @@
       "type": "string"
     },
     "schema": {
-      "description": "Recipe format version (currently 1).",
+      "description": "Recipe format version: 1, or 2 for a recipe using `separator` or `end` (older apps skip it).",
       "format": "uint32",
       "minimum": 0,
       "type": "integer"

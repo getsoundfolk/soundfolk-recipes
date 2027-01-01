@@ -1,0 +1,31 @@
+#:schema ../recipe.schema.json
+# FIP (Radio France). Tracks around the clock.
+# The streams carry no titles. Radio France's livemeta API (public, undocumented) has them; of
+# its variants, `webrf_webradio_player` is the only one giving title and artist apart for every
+# entry, long works included (composer only, no performers).
+# `now` and `next` hold firstLine (title), secondLine (artist) and startTime (Unix). Shows and
+# the "Le direct" placeholder use the same fields, with the station's tagline as secondLine:
+# `ignore` drops them ("<tagline> - <show>").
+# The next entry is often a show hours away, not the next track: `end` (schema 2) says when the
+# track ends.
+schema = 2
+name = "FIP"
+match = { streams = ["icecast.radiofrance.fr/fip-*", "stream.radiofrance.fr/fip/*", "direct.fipradio.fr/live/fip-*"] }
+fetch = { url = "https://api.radiofrance.fr/livemeta/live/7/webrf_webradio_player" }
+ignore = ["^Le direct$", "^La radio la plus éclectique du monde - "]
+
+[extract]
+type = "json"
+item = "now"
+title = "firstLine"
+artist = "secondLine"
+start = "startTime"
+end = "endTime"
+next = "next"
+
+[[test]]
+page = "../fixtures/fip.json"
+at = "2027-01-01T15:43:05Z"
+artist = "Rozi Plain"
+title = "Help"
+started_at = "2027-01-01T15:40:50Z"

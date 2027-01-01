@@ -1,0 +1,17 @@
+#:schema ../recipe.schema.json
+# Blackbox, the thematic channels.
+# The streams announce their titles as "Title - Artist".
+schema = 3
+name = "Blackbox"
+order = "title-artist"
+
+[match]
+streams = [
+  "blackbox-classic-us.ice.infomaniak.ch/*",
+  "blackbox-fr.ice.infomaniak.ch/*",
+  "blackbox-us.ice.infomaniak.ch/*",
+  "blackboxwork.ice.infomaniak.ch/*",
+]
+
+[[test]]
+kept = ["Calm Down - REMA", "Mano - FRANGLISH"]

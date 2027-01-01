@@ -1,0 +1,22 @@
+#:schema ../recipe.schema.json
+# Forum, the thematic channels.
+# The streams announce their titles as "Title - Artist".
+# They also announce the name of the channel ("008_FORUM WEB En FRANCAIS").
+schema = 3
+name = "Forum"
+order = "title-artist"
+ignore = ['^\d+_FORUM ']
+
+[match]
+streams = [
+  "forum2000.ice.infomaniak.ch/*",
+  "forum70s.ice.infomaniak.ch/*",
+  "forum80s.ice.infomaniak.ch/*",
+  "forum90s.ice.infomaniak.ch/*",
+  "forumenfrancais.ice.infomaniak.ch/*",
+  "forumwork.ice.infomaniak.ch/*",
+]
+
+[[test]]
+ignored = ["008_FORUM WEB En FRANCAIS"]
+kept = ["Alane - WES", "Love Is All Around - WET WET WET"]

@@ -1,0 +1,12 @@
+#:schema ../recipe.schema.json
+# La Radio Plus, its Club channel.
+# The stream announces its titles as "Title - Artist".
+schema = 3
+name = "La Radio Plus Club"
+order = "title-artist"
+
+[match]
+streams = ["plus-wr06.ice.infomaniak.ch/*"]
+
+[[test]]
+kept = ["Blue - EIFFEL 65", "Perfect Exceeder - Mason"]

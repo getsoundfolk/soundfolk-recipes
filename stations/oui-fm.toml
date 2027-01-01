@@ -1,0 +1,36 @@
+#:schema ../recipe.schema.json
+# OUI FM (www.ouifm.fr), the thematic channels.
+# The streams announce their titles as "Title - Artist".
+# They also announce the name of the channel ("OUI FM Acoustic").
+schema = 3
+name = "OUI FM"
+order = "title-artist"
+ignore = ['^OUI FM [^-]*$']
+
+[match]
+streams = [
+  "ouifm2.ice.infomaniak.ch/*",
+  "ouifm3.ice.infomaniak.ch/*",
+  "ouifm5.ice.infomaniak.ch/*",
+  "ouifmacoustic.ice.infomaniak.ch/*",
+  "ouifmbluesnrock.ice.infomaniak.ch/*",
+  "ouifmbringthenoise.ice.infomaniak.ch/*",
+  "ouifmganja.ice.infomaniak.ch/*",
+  "ouifmgaragerock.ice.infomaniak.ch/*",
+  "ouifmgirlsrock.ice.infomaniak.ch/*",
+  "ouifmlesslowsdurock.ice.infomaniak.ch/*",
+  "ouifmnoel.ice.infomaniak.ch/*",
+  "ouifmrock2000s.ice.infomaniak.ch/*",
+  "ouifmrock60s.ice.infomaniak.ch/*",
+  "ouifmrock70s.ice.infomaniak.ch/*",
+  "ouifmrock80s.ice.infomaniak.ch/*",
+  "ouifmrock90s.ice.infomaniak.ch/*",
+  "ouifmrockfrancais.ice.infomaniak.ch/*",
+  "ouifmsummertime.ice.infomaniak.ch/*",
+  "ouifmtopoftheweek.ice.infomaniak.ch/*",
+  "ouifmwoodstock.ice.infomaniak.ch/*",
+]
+
+[[test]]
+ignored = ["OUI FM Acoustic", "OUI FM Top of the Week"]
+kept = ["NIGHT NURSE - GREGORY ISAACS", "Cryin' - AEROSMITH"]

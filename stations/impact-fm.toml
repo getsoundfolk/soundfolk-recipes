@@ -1,0 +1,15 @@
+#:schema ../recipe.schema.json
+# Impact FM (www.impactfm.fr) and its Disco Funk channel.
+# The streams announce their titles as "Title - Artist".
+# They also announce the name of the channel ("IMPACT FM Disco Funk").
+schema = 3
+name = "Impact FM"
+order = "title-artist"
+ignore = ['^IMPACT FM [^-]*$']
+
+[match]
+streams = ["impactfm.ice.infomaniak.ch/*", "impactfm-disco.ice.infomaniak.ch/*"]
+
+[[test]]
+ignored = ["IMPACT FM Disco Funk"]
+kept = ["Message personnel - FRANCOISE HARDY", "Money, Money, Money - ABBA"]

@@ -1,0 +1,13 @@
+#:schema ../recipe.schema.json
+# Radio Noël, hosted by RadioKing.
+# The stream announces its titles as "Title - Artist".
+schema = 3
+name = "Radio Noël"
+order = "title-artist"
+
+[match]
+stations = ["bed6d302-a4a6-4bc0-ac71-4d101d29b326"]
+streams = ["listen.radioking.com/radio/105919/*"]
+
+[[test]]
+kept = ["2000 Miles - Pretenders", "Christmas Eve - Perry Como"]

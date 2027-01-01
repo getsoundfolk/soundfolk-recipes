@@ -1,0 +1,20 @@
+#:schema ../recipe.schema.json
+# M Radio (formerly MFM), the thematic channels.
+# The streams announce their titles as "Title - Artist".
+# They also announce the name of the channel ("MFMWR_003").
+schema = 3
+name = "M Radio"
+order = "title-artist"
+ignore = ['^MFMWR_', '^MWR_']
+
+[match]
+streams = [
+  "mfmwr-*",
+  "mfm-thema.ice.infomaniak.ch/*",
+  "mradio-au-travail.ice.infomaniak.ch/*",
+  "voix-du-sud.ice.infomaniak.ch/*",
+]
+
+[[test]]
+ignored = ["MFMWR_003", "MWR_AU_TRAVAIL"]
+kept = ["45 Tours - ELLE & LUI", "L'amour à la plage - NIAGARA"]

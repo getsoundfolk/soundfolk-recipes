@@ -3,10 +3,11 @@
 # The stream announces its titles itself (ICY metadata): no page to read. It also announces the news,
 # the horoscope and the shows, which are not tracks: the station's own end with "RDB", the numbered
 # ones (its own and other stations') have "#12" after the name of the show.
-# Its tracks are written "Title - Artist".
+# Its tracks are written "Title - Artist", hence `order`.
 schema = 3
 name = "RDB - Radio des Boutières"
 match = { stations = ["96446569-0948-4852-9e3e-bde5271debf3"], streams = ["vps.cbad.fr/rdb.mp3"] }
+order = "title-artist"
 ignore = [
   ' - RDB$',
   '^RDB RADIO DES BOUTIERES$',

@@ -1,0 +1,21 @@
+#:schema ../recipe.schema.json
+# Radio Scoop, the thematic channels.
+# The streams announce their titles as "Title - Artist".
+# They also announce the name of the channel ("SCOOP Girl Power").
+schema = 3
+name = "Radio Scoop"
+order = "title-artist"
+ignore = ['^SCOOP [^-]*$']
+
+[match]
+streams = [
+  "scoopgirls.ice.infomaniak.ch/*",
+  "scoopmusiquesdefilms.ice.infomaniak.ch/*",
+  "scooppowerdance.ice.infomaniak.ch/*",
+  "scooprock.ice.infomaniak.ch/*",
+  "scoopscoopy.ice.infomaniak.ch/*",
+]
+
+[[test]]
+ignored = ["SCOOP Girl Power"]
+kept = ["Arranca - BECKY G", "Saxo - AFRO-DYNAMIK / LAURENT WOLF"]

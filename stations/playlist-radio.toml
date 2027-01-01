@@ -1,0 +1,12 @@
+#:schema ../recipe.schema.json
+# Playlist Radio.
+# The stream announces its titles as "Title - Artist".
+schema = 3
+name = "Playlist Radio"
+order = "title-artist"
+
+[match]
+streams = ["playlist.ice.infomaniak.ch/*"]
+
+[[test]]
+kept = ["Another Way To Cry - Texas", "Hand In My Pocket - Alanis Morissette"]

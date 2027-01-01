@@ -1,0 +1,35 @@
+#:schema ../recipe.schema.json
+# Générations (generations.fr), the thematic channels.
+# The streams announce their titles as "Title - Artist".
+# They also announce the name of the channel ("GENWR_SOUL").
+schema = 3
+name = "Générations"
+order = "title-artist"
+ignore = ['^GENWR_']
+
+[match]
+streams = [
+  "gene-wr*",
+  "generation-rohff.ice.infomaniak.ch/*",
+  "generationfm-rap.ice.infomaniak.ch/*",
+  "generationfm-slowjam.ice.infomaniak.ch/*",
+  "generationfm-underground.ice.infomaniak.ch/*",
+  "generations-90.ice.infomaniak.ch/*",
+  "generations-booba.ice.infomaniak.ch/*",
+  "generations-caraibes.ice.infomaniak.ch/*",
+  "generations-dancehall.ice.infomaniak.ch/*",
+  "generations-girls.ice.infomaniak.ch/*",
+  "generations-jul.ice.infomaniak.ch/*",
+  "generations-la-fouine.ice.infomaniak.ch/*",
+  "generations-njs.ice.infomaniak.ch/*",
+  "generations-rgton.ice.infomaniak.ch/*",
+  "generations-rnb-gold.ice.infomaniak.ch/*",
+  "generations-thema.ice.infomaniak.ch/*",
+  "generations-wr001.ice.infomaniak.ch/*",
+  "generationsgfunk.ice.infomaniak.ch/*",
+  "generationswestindies.ice.infomaniak.ch/*",
+]
+
+[[test]]
+ignored = ["GENWR_SOUL"]
+kept = ["Party All Night - Kreuz", "HARD WAY (feat. Becky G) - BIA"]

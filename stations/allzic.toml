@@ -1,0 +1,15 @@
+#:schema ../recipe.schema.json
+# Allzic Radio (www.allzicradio.com), all channels.
+# The streams announce their titles as "Title - Artist".
+# They also announce the name of the channel ("ALLZIC010").
+schema = 3
+name = "Allzic Radio"
+order = "title-artist"
+ignore = ['^ALLZIC\d+$']
+
+[match]
+streams = ["allzic*"]
+
+[[test]]
+ignored = ["ALLZIC010"]
+kept = ["Viva la vida (live) - COLDPLAY", "Give Me The Night - George Benson"]

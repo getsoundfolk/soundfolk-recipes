@@ -22,7 +22,8 @@ everything and a bot opens the pull request.
 ### 1. Check the stream doesn't already announce titles
 Play the station in Soundfolk and open its details (ⓘ in the player). If *Track on air* says
 "Announced by the stream itself", no recipe is needed, unless jingles, ads or shows fill the history
-as if they were tracks: see [Titles that aren't tracks](#titles-that-arent-tracks).
+as if they were tracks (see [Titles that aren't tracks](#titles-that-arent-tracks)), or the artist
+and the title are swapped (see [Artist and title swapped](#artist-and-title-swapped)).
 
 ### 2. Find where the website shows the track on air
 * Look for a "now playing", "playlist", "titres diffusés", "on air" or web player page.
@@ -93,6 +94,7 @@ check them):
 | `next` | Optional: the upcoming tracks, read with the same fields. |
 | `cover`, `show` | Optional: cover art URL, name of the show on air. |
 | `ignore` | Regexes of titles that aren't tracks: jingles, ads, shows, the station's name. They stay out of the history, even when the stream announces them. |
+| `order` | Only without a page: `"title-artist"` when the stream announces `Title - Artist`. Needs `schema = 3`. See [Artist and title swapped](#artist-and-title-swapped). |
 
 ### 4. Share it, from the app
 When **Test** reads the right track, click **Share this recipe** (you need a GitHub account):
@@ -161,6 +163,22 @@ kept = ["Kalandra - Till The End"]                         # and leave these alo
 
 Keep the patterns narrow: `^Jingle` would also drop "Jingle Bells". `(?i)` ignores case for
 unaccented letters only. **Share this recipe** can't send these recipes: open a pull request by hand.
+
+## Artist and title swapped
+Some streams announce `Title - Artist` instead of `Artist - Title`. A recipe without a page says so
+with `order`, alone or along with `ignore` (`schema = 3` too):
+
+```toml
+#:schema ../recipe.schema.json
+schema = 3
+name = "RDB - Radio des Boutières"
+match = { streams = ["vps.cbad.fr/rdb.mp3"] }
+order = "title-artist"
+```
+
+It applies to every title of the station: check several first, on each of its channels. The artist is
+what follows the last dash. `ignore`, `ignored` and `kept` are still written as the stream announces
+the titles.
 
 ## Fix a broken recipe
 Sites change. When a station shows wrong or no titles:

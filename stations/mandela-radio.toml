@@ -1,0 +1,15 @@
+#:schema ../recipe.schema.json
+# Mandela Radio.
+# The stream announces its titles as "Title - Artist".
+# It also announces the name of the channel ("EGWR_MANDELA_RADIO").
+schema = 3
+name = "Mandela Radio"
+order = "title-artist"
+ignore = ['^EGWR_']
+
+[match]
+streams = ["mandela-radio.ice.infomaniak.ch/*"]
+
+[[test]]
+ignored = ["EGWR_MANDELA_RADIO"]
+kept = ["Fight Apartheid - Peter Tosh", "Mzee Mandela - Khadja Nin"]

@@ -1,0 +1,32 @@
+#:schema ../recipe.schema.json
+# Jazz Radio (www.jazzradio.fr), the thematic channels.
+# The streams announce their titles as "Title - Artist".
+# They also announce the name of the channel ("JZR3_MANOUCHE").
+schema = 3
+name = "Jazz Radio"
+order = "title-artist"
+ignore = ['^JZR3_']
+
+[match]
+streams = [
+  "jazz-wr*",
+  "jazz-radio-afro.ice.infomaniak.ch/*",
+  "jazz-radio-fusion.ice.infomaniak.ch/*",
+  "jazzblackmusic.ice.infomaniak.ch/*",
+  "jazzblues.ice.infomaniak.ch/*",
+  "jazzladiescrooners.ice.infomaniak.ch/*",
+  "jazzlounge.ice.infomaniak.ch/*",
+  "jzr-events-01.ice.infomaniak.ch/*",
+  "jzr-piano.ice.infomaniak.ch/*",
+  "jzr-saxo.ice.infomaniak.ch/*",
+  "jzr-sunset.ice.infomaniak.ch/*",
+  "jzr-wr19.ice.infomaniak.ch/*",
+  "jzr-wr20.ice.infomaniak.ch/*",
+  "jzr-wr99.ice.infomaniak.ch/*",
+  "reprises.ice.infomaniak.ch/*",
+  "zen-attitude.ice.infomaniak.ch/*",
+]
+
+[[test]]
+ignored = ["JZR3_MANOUCHE"]
+kept = ["Guitar man - ALBERT KING", "As time goes by - Casablanca - SHIRLEY BASSEY"]

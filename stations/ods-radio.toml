@@ -1,0 +1,16 @@
+#:schema ../recipe.schema.json
+# ODS Radio, the thematic channels.
+# The streams announce their titles as "Title - Artist".
+schema = 3
+name = "ODS Radio"
+order = "title-artist"
+
+[match]
+streams = [
+  "egwr-ods-ldr.ice.infomaniak.ch/*",
+  "ods-rock.ice.infomaniak.ch/*",
+  "ods-wr01.ice.infomaniak.ch/*",
+]
+
+[[test]]
+kept = ["Au Paradis - SILMARILS", "Sunday Bloody Sunday - U2"]

@@ -1,0 +1,12 @@
+#:schema ../recipe.schema.json
+# Radio Montmartre.
+# The stream announces its titles as "Title - Artist".
+schema = 3
+name = "Radio Montmartre"
+order = "title-artist"
+
+[match]
+streams = ["montmartre.ice.infomaniak.ch/*"]
+
+[[test]]
+kept = ["Croquemitoufle - JEAN CLAUDE PASCAL", "La Complainte De La Butte - CORA VAUCAIRE"]

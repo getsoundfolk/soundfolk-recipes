@@ -1,0 +1,20 @@
+#:schema ../recipe.schema.json
+# Latina, the thematic channels.
+# The streams announce their titles as "Title - Artist".
+schema = 3
+name = "Latina"
+order = "title-artist"
+
+[match]
+streams = [
+  "latinabachata.ice.infomaniak.ch/*",
+  "latinafiesta.ice.infomaniak.ch/*",
+  "latinakizomba.ice.infomaniak.ch/*",
+  "latinalove.ice.infomaniak.ch/*",
+  "latinareggaeton.ice.infomaniak.ch/*",
+  "latinasalsa.ice.infomaniak.ch/*",
+  "latinawork.ice.infomaniak.ch/*",
+]
+
+[[test]]
+kept = ["A Escondidas - MARTHA ROJAS", "Los Recuerdos - ZACARIAS FERREIRA"]

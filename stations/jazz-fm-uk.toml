@@ -1,0 +1,13 @@
+#:schema ../recipe.schema.json
+# Jazz FM (www.jazzfm.com), United Kingdom.
+# The stream announces its titles as "Title - Artist".
+schema = 3
+name = "Jazz FM (UK)"
+order = "title-artist"
+
+[match]
+stations = ["ac80d266-8184-48bd-b227-4cff08c72886"]
+streams = ["stream-al.hellorayo.co.uk/jazzhigh.aac"]
+
+[[test]]
+kept = ["Art Don't Lie - Joshua Moshe", "Casa - Thomas Naim"]

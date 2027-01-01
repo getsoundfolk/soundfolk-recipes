@@ -12,7 +12,7 @@ expression. No scripting, no credentials, nothing the app runs.
 
 Other streams announce their titles, but also their jingles, ads and shows. A recipe for them reads
 no page (`schema = 3`): its `ignore` says which titles are not tracks, and the app keeps them out of
-the history.
+the history. Others write `Title - Artist`: its `order` tells the app which part is which.
 
 ## 2. Overview
 

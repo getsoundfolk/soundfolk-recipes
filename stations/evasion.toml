@@ -1,0 +1,12 @@
+#:schema ../recipe.schema.json
+# Evasion FM (www.evasionfm.com), all its local streams.
+# The streams announce their titles as "Title - Artist".
+schema = 3
+name = "Evasion FM"
+order = "title-artist"
+
+[match]
+streams = ["stream.evasionfm.com/*", "evasion78n.ice.infomaniak.ch/*"]
+
+[[test]]
+kept = ["HERE WITH ME - DIDO", "TOUT OUBLIER - ANGELE"]

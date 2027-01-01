@@ -1,0 +1,12 @@
+#:schema ../recipe.schema.json
+# Max Radio, Grenoble.
+# The stream announces its titles as "Title - Artist".
+schema = 3
+name = "Max Radio"
+order = "title-artist"
+
+[match]
+streams = ["maxfm.ice.infomaniak.ch/*"]
+
+[[test]]
+kept = ["Ain't In LA  - ADELA", "Love me not - RAVYN LENAE"]

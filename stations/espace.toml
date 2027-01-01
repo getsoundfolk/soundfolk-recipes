@@ -1,0 +1,17 @@
+#:schema ../recipe.schema.json
+# Espace, the thematic channels.
+# The streams announce their titles as "Title - Artist".
+schema = 3
+name = "Espace"
+order = "title-artist"
+
+[match]
+streams = [
+  "egwr-espace-latino.ice.infomaniak.ch/*",
+  "espace-disco.ice.infomaniak.ch/*",
+  "espace-vintage.ice.infomaniak.ch/*",
+  "espace100.ice.infomaniak.ch/*",
+]
+
+[[test]]
+kept = ["All that she wants - ACE OF BASE", "Only with you - CAPTAIN HOLLYWOOD PROJECT"]

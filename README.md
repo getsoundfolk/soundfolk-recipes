@@ -74,7 +74,7 @@ duration = "duration"
 ```
 
 The fields at a glance (the full reference is in
-[docs/07-now-playing.md](https://github.com/getsoundfolk/soundfolk/blob/main/docs/07-now-playing.md),
+[docs/08-now-playing.md](https://github.com/getsoundfolk/soundfolk/blob/main/docs/08-now-playing.md),
 and editors that read the `#:schema` line, such as VS Code with *Even Better TOML*, complete and
 check them):
 

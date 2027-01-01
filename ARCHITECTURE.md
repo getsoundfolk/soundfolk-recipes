@@ -93,7 +93,7 @@ recipe-check schema                           print the JSON Schema
 
 CI builds it from the app's `main` branch (cached per commit), so this repository always checks
 recipes with the engine the next release of the app will ship. The format reference is
-[`docs/07-now-playing.md`](https://github.com/getsoundfolk/soundfolk/blob/main/docs/07-now-playing.md).
+[`docs/08-now-playing.md`](https://github.com/getsoundfolk/soundfolk/blob/main/docs/08-now-playing.md).
 
 ## 5. Continuous integration
 `.github/workflows/recipes.yml` has three jobs.

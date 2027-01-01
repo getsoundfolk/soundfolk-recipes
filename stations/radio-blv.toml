@@ -1,0 +1,23 @@
+#:schema ../recipe.schema.json
+# Radio BLV (www.radioblv.com).
+# The stream announces its titles itself (ICY metadata): no page to read. It also announces the
+# station's jingles, shows, spots and the RFI news, which are not tracks.
+# `(?i)` ignores case for unaccented letters only, hence `[éÉe]`.
+schema = 3
+name = "Radio BLV"
+match = { stations = ["429e18ff-2486-400b-9e0d-0b7932a38cc0"], streams = ["live.aurafm.org/RadioBLV"] }
+ignore = [
+  '^Jingle Radio BLV$',
+  '(?i)^\[([éÉe]mission|spot)\]',
+  '(?i)^RFI\s*: journal international$',
+]
+
+[[test]]
+ignored = [
+  "Jingle Radio BLV",
+  "[Emission] Chez Tonton",
+  "[Émission] Chez Tonton",
+  "[Spot] Radio BLV",
+  "RFI: journal international",
+]
+kept = ["Kalandra - Till The End", "Nena - Nena - Amour Candide"]

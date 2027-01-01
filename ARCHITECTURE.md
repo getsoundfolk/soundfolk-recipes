@@ -10,6 +10,10 @@ their own web player. A **recipe** says, for one station, which page to read and
 on it. Recipes are **data, not code**: one URL, CSS selectors, dotted JSON paths or one regular
 expression. No scripting, no credentials, nothing the app runs.
 
+Other streams announce their titles, but also their jingles, ads and shows. A recipe for them reads
+no page (`schema = 3`): its `ignore` says which titles are not tracks, and the app keeps them out of
+the history.
+
 ## 2. Overview
 
 ```
@@ -33,7 +37,7 @@ expression. No scripting, no credentials, nothing the app runs.
 3. On every push to `main`, CI compiles all recipes into one JSON file and publishes it on GitHub
    Pages.
 4. The app downloads that file once a day, caches it, and uses it whenever a stream does not
-   announce its titles.
+   announce its titles. `ignore` also applies to the titles the stream announces.
 
 ## 3. Repository layout
 
@@ -66,6 +70,9 @@ it ships) cuts each fixture down again and fails when the fixture is more than t
 1 KiB, with the command that fixes it (`recipe-check fixture`). Fixtures are third-party content and
 are **not** covered by the database licence (see `LICENSE`); 64 KiB at most.
 
+A recipe without a page has no fixture: its `[[test]]` lists titles that `ignore` must match
+(`ignored`) and titles it must leave alone (`kept`).
+
 ## 4. The recipe engine lives in the app
 The format, the extraction and the scheduling are implemented once, in the
 [`soundfolk-nowplaying`](https://github.com/getsoundfolk/soundfolk/tree/main/src-tauri/crates/nowplaying)
@@ -74,7 +81,7 @@ Its `recipe-check` binary is what CI and contributors run:
 
 ```text
 recipe-check validate <recipe.toml>...        check the format
-recipe-check test <recipe.toml>...            replay each recipe's [[test]] fixtures
+recipe-check test <recipe.toml>...            replay each recipe's [[test]]
 recipe-check run <recipe.toml> [--page FILE] [--at RFC3339]
                                               show what the recipe reads now (live without --page)
 recipe-check fixture <recipe.toml> [--page FILE] [--at RFC3339]
@@ -95,13 +102,14 @@ recipes with the engine the next release of the app will ship. The format refere
 |---|---|---|
 | `check` | every pull request and push | `scripts/lint.py`; `recipe-check test stations/*.toml` (fixtures replayed, and refused when much larger than what the test checks); compile the list and attach it to the run; warn when `recipe.schema.json` is behind the engine. |
 | `publish` | push to `main`, manual on `main` | compile, then deploy `v1/recipes.json` and `v1/recipe.schema.json` to GitHub Pages. |
-| `live` | Mondays, manual on `main` | read every station's page **now** with `recipe-check run` and list in the run summary the recipes that find nothing. Never blocks anything: sites change, pages are empty between shows. |
+| `live` | Mondays, manual on `main` | read every station's page **now** with `recipe-check run` and list in the run summary the recipes that find nothing (those without a page are listed as such). Never blocks anything: sites change, pages are empty between shows. |
 
 `share.yml` runs on issues labelled `shared-recipe` (opened or edited): see *Sharing from the app*.
 
 `lint.py` enforces what the engine cannot see from one file:
 * file names are valid ids, and each recipe starts with `#:schema ../recipe.schema.json`;
-* each recipe has at least one `[[test]]` whose page is in `fixtures/` and at most 64 KiB;
+* each recipe has at least one `[[test]]`, with a saved page if the recipe reads one;
+* saved pages are in `fixtures/`, at most 64 KiB;
 * every fixture is used by a recipe;
 * no two recipes claim the same stream or the same Radio-Browser station (the app would silently use
   the first one by file name).

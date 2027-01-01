@@ -21,7 +21,8 @@ everything and a bot opens the pull request.
 
 ### 1. Check the stream doesn't already announce titles
 Play the station in Soundfolk and open its details (ⓘ in the player). If *Track on air* says
-"Announced by the stream itself", no recipe is needed.
+"Announced by the stream itself", no recipe is needed, unless jingles, ads or shows fill the history
+as if they were tracks: see [Titles that aren't tracks](#titles-that-arent-tracks).
 
 ### 2. Find where the website shows the track on air
 * Look for a "now playing", "playlist", "titres diffusés", "on air" or web player page.
@@ -91,7 +92,7 @@ check them):
 | `end` | Optional, for a source that gives the end time but no duration: same formats as `start`, which it needs. Useful when `next` is often a show hours away. Needs `schema = 2`, like `separator`. |
 | `next` | Optional: the upcoming tracks, read with the same fields. |
 | `cover`, `show` | Optional: cover art URL, name of the show on air. |
-| `ignore` | Regexes of titles that aren't tracks: jingles, ads, the station's name. |
+| `ignore` | Regexes of titles that aren't tracks: jingles, ads, shows, the station's name. They stay out of the history, even when the stream announces them. |
 
 ### 4. Share it, from the app
 When **Test** reads the right track, click **Share this recipe** (you need a GitHub account):
@@ -139,6 +140,27 @@ keeps a copy of both files, laid out as in this repository, in `<your recipes fo
    ```
 3. Open a pull request: one station per pull request (a family of stations sharing the same page
    format can come together). CI checks the recipe and replays the fixture.
+
+## Titles that aren't tracks
+Some streams announce their titles but also their jingles, ads and shows. A recipe can keep those out
+of the history without reading any page: leave out `fetch` and `[extract]`, and write `schema = 3`
+(older versions of Soundfolk skip it). Its test is on titles, so it needs no fixture
+(see `stations/radio-blv.toml`):
+
+```toml
+#:schema ../recipe.schema.json
+schema = 3
+name = "Radio BLV"
+match = { streams = ["live.aurafm.org/RadioBLV"] }
+ignore = ['^Jingle Radio BLV$', '(?i)^\[([éÉe]mission|spot)\]']
+
+[[test]]
+ignored = ["Jingle Radio BLV", "[Emission] Chez Tonton"]   # `ignore` must match these
+kept = ["Kalandra - Till The End"]                         # and leave these alone
+```
+
+Keep the patterns narrow: `^Jingle` would also drop "Jingle Bells". `(?i)` ignores case for
+unaccented letters only. **Share this recipe** can't send these recipes: open a pull request by hand.
 
 ## Fix a broken recipe
 Sites change. When a station shows wrong or no titles:

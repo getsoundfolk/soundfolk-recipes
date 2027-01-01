@@ -96,6 +96,11 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           failed=0
           for recipe in stations/*.toml; do
+            # A recipe without a page only ignores titles of the stream: nothing to read.
+            if ! python3 -c 'import sys, tomllib; sys.exit("fetch" not in tomllib.load(open(sys.argv[1], "rb")))' "$recipe"; then
+              echo "| \`$(basename "$recipe" .toml)\` | no page to read |" >> "$GITHUB_STEP_SUMMARY"
+              continue
+            fi
             if out=$(timeout 60 recipe-check run "$recipe" 2>&1) && ! grep -q "nothing on air" <<< "$out"; then
               result="✅ $(head -n1 <<< "$out" | sed 's/^on air: *//')"
             else

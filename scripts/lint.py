@@ -48,9 +48,13 @@ for path in sorted(STATIONS.iterdir()):
 
     tests = recipe.get("test", [])
     if not tests:
-        error(path, "add at least one [[test]] with a saved page (see README)")
+        error(path, "add at least one [[test]] (see README)")
+    if "fetch" in recipe and not any("page" in test for test in tests):
+        error(path, "add a [[test]] with a saved page (see README)")
     for test in tests:
-        page = (path.parent / test.get("page", "")).resolve()
+        if "page" not in test:
+            continue  # on titles: recipe-check knows the rules
+        page = (path.parent / test["page"]).resolve()
         if page.parent != FIXTURES:
             error(path, f"test page {test.get('page')!r} must be in fixtures/ (`../fixtures/<file>`)")
             continue

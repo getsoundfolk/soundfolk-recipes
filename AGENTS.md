@@ -14,6 +14,7 @@ saved page excerpts (`fixtures/`), compiled by CI into `recipes.json` that every
 
 - If the need or an edge case is ambiguous, ask 2 or 3 short questions before coding. Otherwise, go ahead.
 - A new or fixed recipe comes with its fixture and a `[[test]]` that fails before the fix and passes after it.
+  A recipe without a page (`ignore` only, `schema = 3`) is tested on titles instead: no fixture.
 - Touch only the files you need. No new dependency without asking (the scripts use the Python standard
   library only).
 - Never read, print or commit secrets or `.env` files.
